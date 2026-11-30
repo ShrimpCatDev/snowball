@@ -6,9 +6,12 @@ function love.load()
     conf=require('config')
 
     shove=require('lib.shove')
-    shove.setResolution(conf.gw,conf.gh,{fitMethod=conf.fit,renderMode=conf.render})
+    shove.setResolution(conf.gw,conf.gh,{fitMethod=conf.fit,renderMode=conf.rendermode})
     shove.setWindowMode(conf.ww,conf.wh,{resizable=true})
     shove.setScalingFilter(conf.filter)
+
+    local baton=require("lib/baton")
+    input=baton.new(conf.input)
 
     assets=require('lib.cargo').init('assets')
 
@@ -17,17 +20,16 @@ function love.load()
         pixel=lg.newImageFont("assets/fonts/pixel/round_6x6.png",[==[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-=()[]{}<>/*:#%!?.,'"@&$ ]==],1)
     }
     lg.setFont(fonts.pixel)
-
     
     states=require.tree('states')
 
     gs=require('lib.hump.gamestate')
     gs.registerEvents()
-    gs.switch(states.example)
+    gs.switch(states.level)
 end
 
 function love.update(dt)
-
+    input:update()
 end
 
 function love.draw()
