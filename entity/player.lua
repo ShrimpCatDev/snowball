@@ -8,7 +8,13 @@ function pl:init()
     self.speed=50
     self.turnSpeed=math.rad(150)
 
-    self.ax=700
+    self.vx=0
+    self.vy=0
+
+    self.ax=300
+    self.ay=self.ax
+
+    self.friction=6
 end
 
 function pl:update(dt)
@@ -19,10 +25,22 @@ function pl:update(dt)
         self.dir=self.dir+self.turnSpeed*dt
     end
 
+    local mx,my=0,0
+
     if input:down("up") then
-        self.x=self.x+(math.sin(self.dir)*self.speed*dt)
-        self.y=self.y+(math.cos(self.dir)*self.speed*dt)
+        mx=(math.sin(self.dir)*self.speed*dt)
+        my=(math.cos(self.dir)*self.speed*dt)
     end
+
+    self.vx=self.vx+mx*self.ax*dt
+    self.vx=self.vx*(1-math.min(dt*self.friction,1))
+    self.vx=math.max(-self.speed,math.min(self.speed,self.vx))
+    self.x=self.x+self.vx*dt
+
+    self.vy=self.vy+my*self.ay*dt
+    self.vy=self.vy*(1-math.min(dt*self.friction,1))
+    self.vy=math.max(-self.speed,math.min(self.speed,self.vy))
+    self.y=self.y+self.vy*dt
 end
 
 function pl:draw()
@@ -32,7 +50,7 @@ function pl:draw()
     lg.setColor(0,0,1,1)
 
     local r=5
-    local ro=self.rad+r
+    local ro=self.rad+r-1
     local x=self.x-(math.sin(self.dir)*ro)
     local y=self.y-(math.cos(self.dir)*ro)
     lg.circle("fill",x,y,r)
