@@ -1,9 +1,11 @@
 local pl={}
 
-function pl:init()
+function pl:init(parent)
+    self.parent=parent
+
     self.x=conf.gw/2
     self.y=conf.gh/2
-    self.rad=12
+    self.rad=11
     self.dir=math.rad(90)
     self.speed=50
     self.turnSpeed=math.rad(150)
@@ -44,16 +46,19 @@ function pl:update(dt)
 end
 
 function pl:draw()
-    lg.setColor(1,1,1,1)
-    lg.circle("fill",self.x,self.y,self.rad)
-
-    lg.setColor(0,0,1,1)
+    self.parent.layer:queue(math.floor(self.y+self.parent.layerOffset),function()
+        lg.setColor(1,1,1,1)
+        lg.circle("fill",self.x,self.y,self.rad)
+    end)
 
     local r=5
     local ro=self.rad+r-1
     local x=self.x-(math.sin(self.dir)*ro)
-    local y=self.y-(math.cos(self.dir)*ro)
-    lg.circle("fill",x,y,r)
+    local y=self.y-(math.cos(self.dir)*ro)*0.7
+    self.parent.layer:queue(math.floor(y+self.parent.layerOffset),function()
+        lg.setColor(0.1,0.5,1)
+        lg.circle("fill",x,y+3,r)
+    end)
 end
 
 return pl

@@ -5,6 +5,8 @@ function love.load()
     require('lib.require')
     conf=require('config')
 
+    deep=require("lib.deep")
+
     shove=require('lib.shove')
     shove.setResolution(conf.gw,conf.gh,{fitMethod=conf.fit,renderMode=conf.rendermode})
     shove.setWindowMode(conf.ww,conf.wh,{resizable=true})

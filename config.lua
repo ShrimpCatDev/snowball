@@ -7,7 +7,7 @@ conf.ww=conf.gw*4
 conf.wh=conf.gh*4
 
 conf.rendermode="layer"
-conf.fit="pixel"
+conf.fit="aspect"
 
 conf.filter="nearest"
 
