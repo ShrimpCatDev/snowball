@@ -14,6 +14,7 @@ function exp:enter()
 
     self.cam=playmat.newCamera(conf.gw,conf.gh)
     self.cam:setPosition(conf.gw/2,conf.gh/2)
+    self.cam:setZoom(conf.gw/2)
 
     self.mat=lg.newCanvas(conf.gw,conf.gh)
 
@@ -28,7 +29,13 @@ function exp:update(dt)
     local x,y=self.player.x-conf.gw/2,self.player.y-conf.gh/2
     self.camera.x,self.camera.y=x,y
 
-    self.cam:setRotation(love.timer.getTime())
+    local r=5
+    local ro=self.player.rad+r-1
+    local x=self.player.px-(math.sin(self.player.dir)*ro)
+    local y=self.player.py-(math.cos(self.player.dir)*ro)
+
+    self.cam:setRotation(math.atan2(self.player.py-y,self.player.px-x))
+    self.cam:setPosition(x,y)
 end
 
 function exp:draw()
@@ -49,6 +56,11 @@ function exp:draw()
             lg.clear()
             lg.setColor(1,1,1,1)
             playmat.drawPlane(self.cam,self.mat)
+            playmat.placeSprite(self.cam,self.tree,16,16,0,self.tree:getWidth(),self.tree:getHeight())
+
+            self.player:draw()
+
+            playmat.renderSprites(self.cam)
         lg.setCanvas()
 
         shove.beginLayer("example")
