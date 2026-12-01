@@ -16,7 +16,8 @@ conf.input={
         right={'key:d',"key:right","button:dpright"},
         left={'key:a',"key:left","button:dpleft"},
         up={'key:w',"key:up","button:dpup"},
-        down={'key:s',"key:down","button:dpdown"}
+        down={'key:s',"key:down","button:dpdown"},
+        test={"key:z"}
     }
 }
 

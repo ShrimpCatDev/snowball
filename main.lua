@@ -5,6 +5,7 @@ function love.load()
     require('lib.require')
     conf=require('config')
 
+    playmat=require("lib.playmat")
     deep=require("lib.deep")
 
     shove=require('lib.shove')

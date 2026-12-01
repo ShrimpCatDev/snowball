@@ -5,9 +5,9 @@ function pl:init(parent)
 
     self.x=conf.gw/2
     self.y=conf.gh/2
-    self.rad=11
+    self.rad=6
     self.dir=math.rad(90)
-    self.speed=50
+    self.speed=70
     self.turnSpeed=math.rad(150)
 
     self.vx=0
@@ -25,6 +25,10 @@ function pl:update(dt)
     end
     if input:down("left") then
         self.dir=self.dir+self.turnSpeed*dt
+    end
+
+    if input:pressed("test") then
+        self.rad=self.rad+1
     end
 
     local mx,my=0,0
